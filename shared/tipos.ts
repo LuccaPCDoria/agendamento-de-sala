@@ -19,3 +19,23 @@ export interface EntradaHistoricoDTO {
 export interface RelatorioMensalDTO {
   mes: string; reservas: ReservaDTO[]; totais: Record<StatusFiltro, number>;
 }
+
+export interface AulaMuralDTO {
+  id: string;
+  curso: string;
+  periodo: number;
+  turno: 'manha' | 'tarde' | 'noite';
+  disciplina: string;
+  turma: string;
+  professor: string;
+  sala: string;
+  bloco: string;
+  inicio: string;
+  fim: string;
+  alunosPrevistos: number | null;
+}
+
+export interface MuralDTO {
+  aulas: AulaMuralDTO[];
+  demonstracao: boolean;
+}

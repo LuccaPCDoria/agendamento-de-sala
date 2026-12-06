@@ -10,7 +10,7 @@ export class ErroApi extends Error {
 }
 
 export interface OpcoesApi {
-  metodo?: 'GET' | 'POST' | 'PATCH';
+  metodo?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
   corpo?: unknown;
   query?: Record<string, string | undefined>;
 }

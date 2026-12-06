@@ -1,4 +1,4 @@
-import { BadgeCheck, CalendarDays, DoorOpen, FileText, ListChecks, Users, type LucideIcon } from 'lucide-react';
+import { BadgeCheck, CalendarRange, CalendarDays, ClipboardList, DoorOpen, FileText, ListChecks, Users, type LucideIcon } from 'lucide-react';
 import type { Papel } from '../../shared/constantes';
 
 export interface ItemMenu { rota: string; rotulo: string; icone: LucideIcon }
@@ -15,5 +15,8 @@ const admin: ItemMenu[] = [
 ];
 
 export function itensDoMenu(papel: Papel): ItemMenu[] {
-  return papel === 'admin' ? [...comuns, ...admin] : [...comuns];
+  const mural = { rota: '/mural', rotulo: 'Mural de horários', icone: CalendarRange };
+  if (papel === 'aluno') return [mural];
+  const gestao = { rota: '/gestao-mural', rotulo: 'Gerenciar Mural', icone: ClipboardList };
+  return papel === 'admin' ? [...comuns, ...admin, mural, gestao] : [...comuns, mural];
 }

@@ -20,6 +20,8 @@ export function reposFalsos(): Repos {
     salas: repoFalso(),
     reservas: repoFalso(),
     historico: repoFalso(),
+    mural: repoFalso(),
+    gestaoMural: repoFalso(),
   };
 }
 

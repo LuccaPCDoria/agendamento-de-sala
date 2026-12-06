@@ -9,7 +9,9 @@
     "build": "tsc -p tsconfig.server.json --noEmit && vite build",
     "test": "vitest run",
     "test:integracao": "vitest run -c vitest.integracao.config.ts",
-    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "dev:mural": "vite --mode mural-demo --host 127.0.0.1 --port 5175 --strictPort",
+    "dev:local": "node scripts/dev-local.mjs"
   },
   "dependencies": {
     "@fontsource/manrope": "^5.3.0",

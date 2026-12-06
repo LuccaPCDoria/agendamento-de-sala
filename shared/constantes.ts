@@ -7,7 +7,7 @@ export const DURACAO_MINIMA_MIN = 15;
 export const JANELA_MAXIMA_DIAS = 62;
 export const FINALIDADE_MAX = 200;
 
-export const PAPEIS = ['usuario', 'admin'] as const;
+export const PAPEIS = ['usuario', 'admin', 'aluno'] as const;
 export const TIPOS_SALA = ['reuniao', 'biblioteca', 'laboratorio'] as const;
 export const STATUS_RESERVA = ['pendente', 'aprovada', 'recusada', 'cancelada'] as const;
 export const STATUS_FILTRO = [...STATUS_RESERVA, 'expirada'] as const;
