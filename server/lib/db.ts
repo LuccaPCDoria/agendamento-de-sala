@@ -4,6 +4,10 @@ import { criarRepoSalas, type RepoSalas } from '../repositories/salas';
 import { criarRepoReservas, type RepoReservas } from '../repositories/reservas';
 import { criarRepoHistorico, type RepoHistorico } from '../repositories/historico';
 
+import { criarRepoMural, type RepoMural } from '../repositories/mural';
+
+import { criarRepoGestaoMural, type RepoGestaoMural } from '../repositories/gestaoMural';
+
 export type Executor = postgres.Sql | postgres.TransactionSql;
 
 export interface Repos {
@@ -11,6 +15,8 @@ export interface Repos {
   salas: RepoSalas;
   reservas: RepoReservas;
   historico: RepoHistorico;
+  mural: RepoMural;
+  gestaoMural: RepoGestaoMural;
 }
 
 export type Transacao = <T>(fn: (repos: Repos) => Promise<T>) => Promise<T>;
@@ -39,6 +45,8 @@ export function criarRepos(db: Executor): Repos {
     salas: criarRepoSalas(db),
     reservas: criarRepoReservas(db),
     historico: criarRepoHistorico(db),
+    mural: criarRepoMural(db),
+    gestaoMural: criarRepoGestaoMural(db),
   };
 }
 

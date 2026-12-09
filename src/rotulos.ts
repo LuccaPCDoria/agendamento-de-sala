@@ -9,6 +9,7 @@ export const ROTULO_TIPO: Record<TipoSala, string> = {
 export const ROTULO_PAPEL: Record<Papel, string> = {
   usuario: 'Professor',
   admin: 'Direção',
+  aluno: 'Aluno',
 };
 
 export const ROTULO_STATUS: Record<string, string> = {

@@ -3,6 +3,9 @@ import { criarAuthAdmin } from './lib/supabaseAdmin';
 import { notificadorNulo, type Notificador } from './lib/notificador';
 import { criarNotificador } from './lib/email';
 
+import { criarEnvioAvisoMural } from './lib/emailMural';
+import type { EnviarAvisoMural } from './services/gestaoMural';
+
 export interface AuthAdmin {
   criarUsuario(email: string, senha: string): Promise<string>;
   atualizarUsuario(id: string, dados: { email?: string; senha?: string }): Promise<void>;
@@ -17,6 +20,7 @@ export interface DependenciasApp {
   transacao: Transacao;
   authAdmin: AuthAdmin;
   notificar: Notificador;
+  enviarAvisoMural?: EnviarAvisoMural;
   agora: () => Date;
 }
 
@@ -41,6 +45,10 @@ export function dependenciasPadrao(): DependenciasApp {
     transacao: criarTransacao(sql),
     authAdmin,
     notificar,
+    enviarAvisoMural: gmailUser && gmailSenha ? criarEnvioAvisoMural({
+      usuario: gmailUser, senha: gmailSenha, instituicao: process.env.MURAL_NOME_INSTITUICAO || 'UNIESP',
+      appUrl: process.env.APP_URL ?? '',
+    }) : undefined,
     agora: () => new Date(),
   };
 }

@@ -141,3 +141,36 @@ O cadastro público fica desligado no Supabase; o primeiro admin é criado manua
 | RNF11 Camadas | routes → controllers → services → repositories |
 
 Especificação completa: `docs/superpowers/specs/2026-10-27-agendamento-salas-design.md`.
+
+## Mural público
+
+`/mural` funciona sem login e oferece as visões Aluno e Professor, filtros e
+navegação de até 12 semanas à frente.
+
+Para ver a agenda fictícia, execute `npm ci` e `npm run dev:mural`. Abra
+http://127.0.0.1:5175/mural. Esse comando disponibiliza somente a API do Mural.
+
+Para usar dados do banco, siga a configuração original do projeto, aplique as
+migrações e execute a aplicação com `npm run dev`. A agenda usa reservas
+aprovadas com campos acadêmicos cadastrados em `mural_aulas`. No Supabase de
+testes, execute `supabase/dados-demo.sql` e depois `supabase/mural-demo.sql`.
+A conta de direção da carga original é `mariana.costa@demo.example.com`,
+com senha `Demo@2026`. Use-a no login da aplicação conectada ao banco de testes.
+
+### Testar os três perfis localmente
+
+Com os binários do PostgreSQL (`initdb`, `pg_ctl` e `psql`) no PATH, rode
+`npm run dev:local` e abra http://127.0.0.1:5176/login. A base de treino persiste
+em `.local/postgres`. A senha das três contas abaixo é `Demo@2026`.
+
+| Perfil | E-mail |
+|---|---|
+| Direção | `mariana.costa@demo.example.com` |
+| Professora | `ana.souza@demo.example.com` |
+| Aluno | `aluno@demo.example.com` |
+
+O menu **Mural de horários** aparece para os três perfis. O aluno vê apenas sua
+agenda, de acordo com o e-mail cadastrado em **Lista da turma** na gestão do Mural.
+O professor vê as aulas em que é o docente da reserva e inicia em **Hoje**.
+A direção pode alternar as visões e usar **Gerenciar Mural**. Os avisos por e-mail
+são simulados no banco local.

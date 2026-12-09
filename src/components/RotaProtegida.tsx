@@ -17,6 +17,7 @@ export default function RotaProtegida({ somenteAdmin = false }: { somenteAdmin?:
     );
   }
   if (!perfil) return <Navigate to="/login" replace />;
+  if (perfil.papel === 'aluno') return <Navigate to="/mural" replace />;
   if (somenteAdmin && perfil.papel !== 'admin') {
     return (
       <div className="space-y-2 font-texto text-texto">
